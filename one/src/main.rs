@@ -11,7 +11,7 @@ fn main() {
     }
 
     let mut pairs: Vec<_> = freqs.iter().collect();
-    pairs.sort_by(|(_, a), (_, b)| b.cmp(a));
+    pairs.sort_by(|(_, a), (_, b)| a.cmp(b));
     let product: u32 = pairs.into_iter().map(|x| x.0).take(3).product();
     println!("{}", product);
 }
