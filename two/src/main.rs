@@ -31,9 +31,13 @@ fn main() {
         ),
     ]);
 
+    let mut chars_vec: Vec<char> = inp.chars().collect();
+    chars_vec.sort_by_key(|c| megamap.get(&'r').unwrap().get(c).unwrap());
+    let new_prog: String = chars_vec.iter().rev().collect();
+
     let mut dist = 0;
     let mut current = 'r';
-    for c in inp.chars() {
+    for c in new_prog.chars() {
         dist += megamap.get(&current).unwrap().get(&c).unwrap();
         current = c;
     }
